@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Create custom contribution-style pixel art with CustomGraph. Design, preview and export your own graph.">
+  <title>CustomGraph — Make your mark</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="CustomGraph home"><span class="brand-mark">C</span><span>CustomGraph</span></a>
+    <span class="topbar-note">A tiny canvas for big ideas</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">PIXEL ART, YOUR WAY</p>
+      <h1>Make your <span>mark.</span></h1>
+      <p class="intro-copy">Turn a short message into a contribution-style graph. Shape it, pick a palette and export your artwork.</p>
+    </section>
+
+    <section class="workspace" aria-label="Graph editor">
+      <div class="panel editor-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">THE EDITOR</p><h2>Your design</h2></div>
+          <span class="live-indicator"><i></i> Live preview</span>
+        </div>
+
+        <label class="field-label" for="graph-text">Text or initials</label>
+        <input id="graph-text" class="text-input" type="text" maxlength="8" value="HELLO" autocomplete="off" spellcheck="false" aria-describedby="text-hint">
+        <div class="field-meta"><span id="text-hint">Up to 8 characters · A–Z and 0–9</span><span id="char-count">5 / 8</span></div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label class="field-label" for="palette">Colour palette</label>
+            <select id="palette" class="select-input">
+              <option value="purple">Orchid</option>
+              <option value="green">Evergreen</option>
+              <option value="blue">Ocean</option>
+              <option value="mono">Graphite</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="field-label" for="cell-size">Cell size <output id="cell-size-value">11 px</output></label>
+            <input id="cell-size" class="range-input" type="range" min="7" max="15" value="11">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="download-svg" class="button button-primary" type="button">Export SVG <span aria-hidden="true">↗</span></button>
+          <button id="download-png" class="button button-secondary" type="button">Export PNG</button>
+          <button id="reset" class="button button-quiet" type="button">Reset</button>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">◆</span> Your design stays in this browser. No account or token needed.</p>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="panel-heading preview-heading">
+          <div><p class="eyebrow">THE CANVAS</p><h2>Graph preview</h2></div>
+          <span class="preview-tag">53 × 7</span>
+        </div>
+        <div class="graph-frame">
+          <div class="graph-topline"><span>Less</span><span class="legend" aria-label="Activity intensity"><i></i><i></i><i></i><i></i><i></i></span><span>More</span></div>
+          <div id="graph" class="graph" role="img" aria-label="Preview of your custom contribution-style graph"></div>
+        </div>
+        <div class="preview-footer"><span id="pixel-count">0 highlighted cells</span><span>Artwork preview · Not GitHub activity</span></div>
+      </div>
+    </section>
+
+    <section class="info-strip">
+      <div><span class="info-number">01</span><div><h3>Type it</h3><p>Start with a name, word or initials.</p></div></div>
+      <div><span class="info-number">02</span><div><h3>Style it</h3><p>Choose a palette and tune the grid.</p></div></div>
+      <div><span class="info-number">03</span><div><h3>Take it</h3><p>Export a clean SVG or PNG image.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>CustomGraph</span><span>Made for creativity, not fake activity.</span><a href="https://github.com/Sandipeyy/CustomGraph">View source ↗</a></footer>
+</body>
+</html>
