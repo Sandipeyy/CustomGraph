@@ -1,102 +1,125 @@
 # CustomGraph
 
-**Create pixel art on your GitHub contribution graph.**
+**Turn text into pixel art for a GitHub contribution calendar.**
 
-CustomGraph turns text into a seven-row pixel pattern, maps each lit pixel to a date, and can build a separate Git repository containing dated commits for those pixels.
+CustomGraph is a Python command-line tool that converts text into a seven-row bitmap, maps its active pixels to calendar dates, and can build a separate Git repository containing dated commits for the artwork.
 
-It is a command-line tool. There is no website, backend, database, or third-party Python dependency.
+It runs locally with Python and Git. There is no website, backend, database, or third-party Python dependency.
 
 ## Preview
 
-~~~bash
-python customgraph.py --year 2025 --text "SANDIP"
-~~~
+![CustomGraph preview spelling SANDIPGG](assets/customgraph-preview.svg)
 
-The preview prints the contribution pattern and the dates represented by its active pixels. Preview mode does not create commits or change any repository.
+The image above is a visual sample of the seven-row pattern generated from `SANDIPGG`.
 
-## Build the artwork repository
+Try the preview locally:
 
-Install Git and Python 3.10 or newer, then configure the Git identity you use with GitHub:
+```bash
+python customgraph.py --year 2026 --text "SANDIPGG"
+```
 
-~~~bash
+Preview mode only prints the pattern and mapped dates. It does not create commits or modify a repository.
+
+## Requirements
+
+- Python 3.10 or newer
+- Git installed and available on your PATH
+- A GitHub account if you want to publish the generated artwork
+
+No Python packages need to be installed.
+
+## Quick start
+
+### 1. Configure your Git identity
+
+Use the name and an email address verified on your GitHub account:
+
+```bash
 git config --global user.name "Your Name"
 git config --global user.email "verified-email@example.com"
-~~~
+```
 
-Use an email address verified on your GitHub account if you want GitHub to associate the commits with your profile.
+### 2. Preview your text
 
-Generate a local repository:
+```bash
+python customgraph.py --year 2026 --text "SANDIPGG"
+```
 
-~~~bash
-python customgraph.py --year 2025 --text "SANDIP" --commits 10 --build
-~~~
+### 3. Build a separate artwork repository
 
-This creates the customgraph-output folder as a separate Git repository. It does not rewrite or add commits to the CustomGraph source repository.
+```bash
+python customgraph.py --year 2026 --text "SANDIPGG" --commits 10 --build
+```
 
-## Push to GitHub
+This creates `customgraph-output/` as a separate local Git repository. It does not add generated commits to the CustomGraph source repository.
 
-1. Create a **new, empty** repository on GitHub. Do not initialize it with a README, license, or .gitignore.
-2. Generate and push in one command:
+### 4. Publish the artwork
 
-~~~bash
-python customgraph.py --year 2025 --text "SANDIP" --commits 10 --build --remote https://github.com/USERNAME/graph-art.git --push
-~~~
+Create a **new, empty** repository on GitHub. Do not initialize it with a README, license, or `.gitignore`.
 
-Or add the remote and push after building:
+Then run:
 
-~~~bash
+```bash
+python customgraph.py --year 2026 --text "SANDIPGG" --commits 10 --build --remote https://github.com/USERNAME/graph-art.git --push
+```
+
+Alternatively, if you have already built the output repository:
+
+```bash
 git -C customgraph-output remote add origin https://github.com/USERNAME/graph-art.git
 git -C customgraph-output push -u origin main
-~~~
+```
 
-Use a repository you control. Never point --remote at the CustomGraph source repository or another repository containing work you want to keep.
+Only push to a repository you control. Never use the CustomGraph source repository as the destination.
 
-## Options
+## Command options
 
 | Option | Default | Description |
 | --- | --- | --- |
-| --text | HELLO | Text to draw. Supported: A–Z, 0–9, spaces and common punctuation. |
-| --year | Required | Calendar year represented by the graph. |
-| --commits | 10 | Commits for each lit pixel-day; allowed range is 1–50. |
-| --out | customgraph-output | Local output directory. It must not already exist. |
-| --build | Off | Create the dated-commit repository. Without it, CustomGraph only previews. |
-| --remote | None | Remote URL for a new, empty repository. |
-| --push | Off | Push main to the supplied remote. Requires --remote. |
+| `--text` | `HELLO` | Text to draw. Supports A–Z, 0–9, spaces and common punctuation. |
+| `--year` | Required | Calendar year represented by the artwork. |
+| `--commits` | `10` | Commits per active pixel-day; valid range is 1–50. |
+| `--out` | `customgraph-output` | Output directory. It must not already exist. |
+| `--build` | Off | Build the separate dated-commit repository. |
+| `--remote` | None | Remote URL for a new, empty repository. |
+| `--push` | Off | Push the generated `main` branch; requires `--remote`. |
 
-CustomGraph limits a build to 10,000 commits. Each active pixel represents one calendar day; --commits controls the commit count and therefore the contribution intensity.
+A build is limited to 10,000 commits. Each visible active pixel represents one calendar date. The `--commits` option controls how many commits are generated for each active date.
 
 ## How it works
 
-1. Text is converted into a seven-row bitmap font.
-2. The bitmap is centered in a 53-week contribution calendar.
-3. Lit cells are mapped to dates in the selected year.
-4. Preview mode displays the result without touching Git.
-5. Build mode creates a new local Git repository and writes a dated commit sequence for each lit day using Git fast-import.
+1. Text is converted into a seven-row bitmap using the built-in font.
+2. The bitmap is positioned in a 53-column contribution-calendar layout.
+3. Active cells are mapped to dates in the selected calendar year.
+4. Preview mode displays the pattern and its dates without touching Git.
+5. Build mode creates a separate local repository and writes a dated commit sequence using Git fast-import.
 
-Commit timestamps are set to noon UTC. The selected Git author name and email are read from your local Git configuration.
+Commit timestamps are set to noon UTC. The author name and email come from your local Git configuration.
 
-## GitHub contribution requirements
+## Important: generated contribution history
 
-These are synthetic, backdated commits made for contribution-graph artwork. They are not evidence of work performed on those dates.
+CustomGraph creates **synthetic, backdated commits for contribution-graph artwork**. They are not evidence of work performed on those dates.
 
-GitHub may count commits only when its contribution rules are met. In particular, the commit author email must be verified on your GitHub account, and the commits must be pushed to a qualifying repository's default branch (or gh-pages). Contributions can take time to appear. Future dates will not appear until those dates arrive.
+GitHub decides which commits appear on a contribution graph. Its contribution requirements apply, including verified author email and a qualifying repository/branch. Contributions may take time to appear, and future dates will not appear until those dates arrive.
 
 ## Safety
 
-- Preview is the default; no commits are created unless --build is supplied.
-- The generated history is kept in a separate output directory.
-- The output directory must not already exist; existing directories are never overwritten.
-- --push is explicit and requires a remote URL.
-- Do not use the CustomGraph source repository as the generated-artwork destination.
+- Preview is the default; commits are created only when `--build` is supplied.
+- Generated history is kept in a separate output directory.
+- Existing output directories are never overwritten.
+- Pushing is explicit and requires a remote URL.
+- Do not point the remote at the CustomGraph source repository.
 
-## Tests
+## Run the tests
 
-Run the standard-library test suite:
+The test suite uses Python's standard library:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
+
+GitHub Actions also runs the test suite on pushes and pull requests.
 
 ## License
 
-MIT. See the LICENSE file.
+MIT. See [LICENSE](LICENSE).
