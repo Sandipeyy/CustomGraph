@@ -30,14 +30,29 @@ class RenderTests(unittest.TestCase):
 
 class DateMappingTests(unittest.TestCase):
     def test_dates_are_sorted_and_in_requested_year(self):
-        _, dates = customgraph.contribution_dates("HI", 2025)
-        self.assertEqual(dates, sorted(dates))
-        self.assertTrue(dates)
-        self.assertTrue(all(day.year == 2025 for day in dates))
+        for year in (2024, 2025, 2026):
+            with self.subTest(year=year):
+                _, dates = customgraph.contribution_dates("HI", year)
+                self.assertEqual(dates, sorted(dates))
+                self.assertTrue(dates)
+                self.assertTrue(all(day.year == year for day in dates))
 
-    def test_each_lit_pixel_maps_to_one_date(self):
+    def test_dates_are_unique(self):
+        for year in (2024, 2025, 2026):
+            with self.subTest(year=year):
+                _, dates = customgraph.contribution_dates("SANDIPGG", year)
+                self.assertEqual(len(dates), len(set(dates)))
+
+    def test_each_lit_pixel_maps_to_one_date_when_pattern_fits(self):
         rows, dates = customgraph.contribution_dates("A", 2024)
         self.assertEqual(len(dates), sum(row.count("#") for row in rows))
+
+    def test_leap_year_and_non_leap_year_dates_stay_in_bounds(self):
+        for year in (2024, 2025):
+            with self.subTest(year=year):
+                _, dates = customgraph.contribution_dates("GRAPH", year)
+                self.assertTrue(all(dt.date(year, 1, 1) <= day <= dt.date(year, 12, 31)
+                                    for day in dates))
 
     def test_too_wide_text_is_rejected(self):
         with self.assertRaises(ValueError):
