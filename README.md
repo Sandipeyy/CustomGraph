@@ -110,6 +110,15 @@ GitHub decides which commits appear on a contribution graph. Its contribution re
 - Pushing is explicit and requires a remote URL.
 - Do not point the remote at the CustomGraph source repository.
 
+## Support and feedback
+
+If something does not work as expected, or you have an idea for an improvement, you can:
+
+- **[Open a GitHub issue](https://github.com/Sandipeyy/CustomGraph/issues/new/choose)** for bugs, questions, and feature requests. Include the command you ran, what you expected, what happened, and your Python/Git versions. Remove any personal information or access tokens before sharing logs.
+- **[Send me a DM on Discord](https://discord.com/users/716445719807918160)** if you'd rather contact the maintainer directly.
+
+For bugs, GitHub Issues are the best place to report them because the details stay with the project and can be tracked.
+
 ## Run the tests
 
 The test suite uses Python's standard library:
